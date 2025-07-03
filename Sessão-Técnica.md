@@ -108,7 +108,7 @@ classDiagram
         +ataque4()
     }
     
-    class inimigoPadrão {
+    class "inimigoPadrão" {
         +inimigoPadrão()
     }
     
@@ -120,7 +120,7 @@ classDiagram
     profemon <|-- Douglas
     profemon <|-- Emilia
     profemon <|-- Matheus
-    inimigos <|-- inimigoPadrão
+    inimigos <|-- "inimigoPadrão"
     jogo --> profemon : manages
     jogo --> inimigos : manages
     jogo ..|> ActionListener : implements
