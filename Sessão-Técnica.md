@@ -22,7 +22,7 @@ classDiagram
         +ImageIcon imagemderrotado
         +JLabel label
         +receberDano(int dano, personagens autor)
-        +derrotado()* abstract
+        +derrotado() abstract
     }
     
     class profemon {
@@ -132,14 +132,14 @@ classDiagram
 
 ```mermaid
 graph TD
-    A[Thread Principal - GUI] --> B[Event Dispatch Thread]
+    A[Thread Principal GUI] --> B[Event Dispatch Thread]
     A --> C[Game Logic Thread]
     
     C --> D[Battle System]
     C --> E[Animation Controller]
     C --> F[AI Movement System]
     
-    D --> G[synchronized receberDano()]
+    D --> G[Synchronized receberDano]
     D --> H[Combat Calculations]
     
     E --> I[Sprite Animations]
@@ -200,7 +200,7 @@ classDiagram
     class personagens {
         <<abstract>>
         +receberDano(int dano, personagens autor)
-        +derrotado()* abstract
+        +derrotado() abstract
     }
     
     class profemon {
@@ -215,33 +215,29 @@ classDiagram
     
     personagens <|-- profemon
     personagens <|-- inimigos
-    
-    note for personagens "Define algoritmo base para dano e derrota"
-    note for profemon "Implementa comportamento específico para jogador"
-    note for inimigos "Implementa comportamento específico para IA"
 ```
 
 ### 🎮 Strategy Pattern para Ataques
 ```mermaid
 classDiagram
     class profemon {
-        +ataque1()* abstract
-        +ataque2()* abstract
-        +ataque3()* abstract
-        +ataque4()* abstract
+        +ataque1() abstract
+        +ataque2() abstract
+        +ataque3() abstract
+        +ataque4() abstract
     }
     
     class Paiola {
-        +ataque1() "Código Python"
+        +ataque1() "Codigo Python"
         +ataque2() "Debug Intenso"
-        +ataque3() "Compilação Rápida"
-        +ataque4() "Refatoração Master"
+        +ataque3() "Compilacao Rapida"
+        +ataque4() "Refatoracao Master"
     }
     
     class Andrea {
         +ataque1() "Estrutura de Dados"
         +ataque2() "Algoritmo Eficiente"
-        +ataque3() "Otimização de Código"
+        +ataque3() "Otimizacao de Codigo"
         +ataque4() "Arquitetura Limpa"
     }
     
@@ -252,15 +248,15 @@ classDiagram
 ### 🔔 Observer Pattern para Eventos
 ```mermaid
 sequenceDiagram
-    participant UI as Interface Gráfica
+    participant UI as Interface Grafica
     participant AL as ActionListener
     participant Game as Game Logic
     participant Thread as Background Thread
     
-    UI->>AL: actionPerformed(ActionEvent)
-    AL->>Game: Processa ação do usuário
-    Game->>Thread: new Thread(() -> {...}).start()
-    Thread->>Game: Executa lógica de batalha
+    UI->>AL: actionPerformed ActionEvent
+    AL->>Game: Processa acao do usuario
+    Game->>Thread: new Thread start
+    Thread->>Game: Executa logica de batalha
     Game->>UI: Atualiza interface
     UI->>UI: Redesenha componentes
 ```
@@ -282,17 +278,17 @@ sequenceDiagram
 ```mermaid
 graph LR
     A[Java Application] --> B[Swing Framework]
-    B --> C[JFrame - Janela Principal]
-    B --> D[JPanel - Containers]
-    B --> E[JButton - Controles]
-    B --> F[JLabel - Sprites]
+    B --> C[JFrame Janela Principal]
+    B --> D[JPanel Containers]
+    B --> E[JButton Controles]
+    B --> F[JLabel Sprites]
     
     C --> G[BorderLayout]
     C --> H[GridLayout]
     C --> I[FlowLayout]
     
     F --> J[ImageIcon]
-    J --> K[PNG/GIF Assets]
+    J --> K[PNG GIF Assets]
     
     B --> L[AWT Event System]
     L --> M[ActionListener]
@@ -309,9 +305,9 @@ graph LR
 ```java
 // Criação dinâmica de Profemons
 profemon[] equipe = new profemon[6];
-equipe[0] = new Paiola();    // Factory method implícito
-equipe[1] = new Andrea();    // Diferentes implementações
-equipe[2] = new LH();        // Polimorfismo em ação
+equipe[0] = new Paiola();    // Factory method implicito
+equipe[1] = new Andrea();    // Diferentes implementacoes
+equipe[2] = new LH();        // Polimorfismo em acao
 ```
 
 ### 🔄 Lifecycle Management
@@ -323,7 +319,7 @@ stateDiagram-v2
     EmBatalha --> Atacando : Execute ataque
     EmBatalha --> RecebendoDano : Sofre ataque
     RecebendoDano --> EmBatalha : Ainda vivo
-    RecebendoDano --> Derrotado : Vida <= 0
+    RecebendoDano --> Derrotado : Vida menor igual 0
     Derrotado --> Revivido : Revival system
     Revivido --> EmBatalha
     Atacando --> EmBatalha
@@ -335,7 +331,7 @@ stateDiagram-v2
 #### **Matriz de Efetividade (Proposta)**
 ```mermaid
 graph TD
-    A[Programador] -->|Vantagem| B[Matemático]
+    A[Programador] -->|Vantagem| B[Matematico]
     B -->|Vantagem| C[Engenheiro]
     C -->|Vantagem| A
     
@@ -418,13 +414,13 @@ flowchart TD
 graph TB
     A[Profemon Framework] --> B[Novos Tipos]
     A --> C[Novos Inimigos]
-    A --> D[Novos Cenários]
-    A --> E[Novas Mecânicas]
+    A --> D[Novos Cenarios]
+    A --> E[Novas Mecanicas]
     
-    B --> F[Herança de profemon]
-    C --> G[Herança de inimigos]
+    B --> F[Heranca de profemon]
+    C --> G[Heranca de inimigos]
     D --> H[Sistema de Backgrounds]
-    E --> I[Extensão de personagens]
+    E --> I[Extensao de personagens]
     
     style A fill:#fff3e0
     style F fill:#e8f5e8
