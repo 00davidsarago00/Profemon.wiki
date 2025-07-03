@@ -17,11 +17,8 @@ classDiagram
         +int ataque
         +int defesa
         +int[] velocidadedosataques
-        +int[] poderdosataques
         +ImageIcon imagemFrente
-        +ImageIcon imagemderrotado
-        +JLabel label
-        +receberDano(int dano, personagens autor)
+        +receberDano() abstract
         +derrotado() abstract
     }
     
@@ -30,106 +27,15 @@ classDiagram
         +int nivel
         +int experiencia
         +int evolucao
-        +int vidamaxima
-        +ImageIcon imagemcostas
+        +synchronized receberDano()
         +mostrarCaracteristicas()
-        +synchronized receberDano(int dano, inimigos Autor)
-        +derrotado()
         +evoluirdenivel()
-        +evoluiProf()
-        +EliminouInimigo(int exp)
-        +reviveu(int vidaRestaurada)
     }
     
     class inimigos {
         <<abstract>>
-        +synchronized receberDano(int dano, profemon Autor)
+        +synchronized receberDano()
         +derrotado()
-    }
-    
-    class jogo {
-        +boolean comecou
-        +boolean escolha
-        +boolean confronto
-        +profemon[] equipe
-        +inimigos[] equipeinimigos
-        +volatile int indice
-        +actionPerformed(ActionEvent e)
-        +batalha(profemon[] equipe, inimigos[] inimigos, ImageIcon fundo)
-        +telaescolherprofemon(profemon... profs)
-        +esperar(int tempo)
-    }
-    
-    class Paiola {
-        +Paiola()
-        +ataque1()
-        +ataque2()
-        +ataque3()
-        +ataque4()
-    }
-    
-    class Andrea {
-        +Andrea()
-        +ataque1()
-        +ataque2()
-        +ataque3()
-        +ataque4()
-    }
-    
-    class LH {
-        +LH()
-        +ataque1()
-        +ataque2()
-        +ataque3()
-        +ataque4()
-    }
-    
-    class Douglas {
-        +Douglas()
-        +ataque1()
-        +ataque2()
-        +ataque3()
-        +ataque4()
-    }
-    
-    class Emilia {
-        +Emilia()
-        +ataque1()
-        +ataque2()
-        +ataque3()
-        +ataque4()
-    }
-    
-    class Matheus {
-        +Matheus()
-        +ataque1()
-        +ataque2()
-        +ataque3()
-        +ataque4()
-    }
-    
-    class inimigoPadrão {
-        +inimigoPadrão()
-    }
-    
-    class Boss1 {
-        +Boss1()
-    }
-    
-    class Boss2 {
-        +Boss2()
-    }
-    
-    class Fluflu {
-        +Fluflu()
-    }
-    
-    class CaisTharla {
-        +CaisTharla()
-    }
-    
-    class Cherries {
-        +Cherries()
     }
     
     personagens --|> profemon
@@ -145,9 +51,6 @@ classDiagram
     inimigos --|> Fluflu
     inimigos --|> CaisTharla
     inimigos --|> Cherries
-    jogo --> profemon : manages
-    jogo --> inimigos : manages
-    jogo ..|> ActionListener : implements
 ```
 
 ## 🧵 Arquitetura de Threading e Concorrência
